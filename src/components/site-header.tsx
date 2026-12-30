@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Cpu, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
 const links = [
   ["Solutions", "/services"],
@@ -51,9 +51,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container nav-row">
-        <Link className="brand" href="/" aria-label="Enqodex home" onClick={() => setOpen(false)}>
-          <span className="brand-mark"><Cpu size={20} /></span>
-          <span>enqo<span>dex</span></span>
+        <Link className="brand" href="/" aria-label="EnqodeX home" onClick={() => setOpen(false)}>
+          <img className="brand-logo" src="/enqodex-logo.svg" alt="EnqodeX" />
         </Link>
         <nav className="nav-links" data-open={open} aria-label="Main navigation">
           {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
