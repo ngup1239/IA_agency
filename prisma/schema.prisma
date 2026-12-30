@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InquiryKind {
+  CONTACT
+  CONSULTATION
+  DEMO
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Inquiry {
+  id             String        @id @default(cuid())
+  kind           InquiryKind
+  name           String
+  business       String
+  email          String
+  phone          String?
+  preferredDate  DateTime?
+  preferredTime  String?
+  service        String?
+  requirements  String        @db.Text
+  status         InquiryStatus @default(NEW)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([kind, createdAt])
+}
+
+model ServiceContent {
+  slug        String   @id
+  name        String
+  category    String
+  short       String   @db.VarChar(500)
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  updatedAt   DateTime @updatedAt
+}
+
+model ContentBlock {
+  key        String   @id
+  label      String
+  body       String   @db.Text
+  updatedAt  DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  title       String
+  summary     String       @db.VarChar(500)
+  content     String       @db.Text
+  status      PublishStatus @default(DRAFT)
+  publishedAt DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([status, publishedAt])
+}
