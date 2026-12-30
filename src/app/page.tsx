@@ -41,7 +41,7 @@ export default async function HomePage() {
             <div className="float-chip chip-two"><Workflow size={16} /> Connected operations</div>
             <div className="float-chip chip-three"><BrainCircuit size={16} /> Human-led AI</div>
             <div className="core-card">
-              <div className="core-top"><span>ENQODEX · SYSTEMS VIEW</span><span><i className="status-dot" /> Ready</span></div>
+              <div className="core-top"><span>EnqodeX · SYSTEMS VIEW</span><span><i className="status-dot" /> Ready</span></div>
               <div className="core-icon"><Bot size={28} /></div>
               <h3>Business, in sync.</h3>
               <p>Helpful technology that brings people, information, and everyday work together.</p>
