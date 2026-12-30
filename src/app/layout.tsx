@@ -9,16 +9,17 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "Enqodex | AI & Technology Solutions for Business",
-    template: "%s | Enqodex",
+    default: "EnqodeX | AI & Technology Solutions for Business",
+    template: "%s | EnqodeX",
   },
-  description: "Enqodex helps businesses explore AI, automation, customer experience, and digital technology solutions designed around their goals.",
+  description: "EnqodeX helps businesses explore AI, automation, customer experience, and digital technology solutions designed around their goals.",
   openGraph: {
     type: "website",
-    siteName: "Enqodex",
-    title: "Enqodex | Intelligent Technology. Smarter Business.",
+    siteName: "EnqodeX",
+    title: "EnqodeX | Intelligent Technology. Smarter Business.",
     description: "AI, automation, and digital solutions for businesses ready to move forward.",
   },
+  icons: { icon: "/enqodex-logo.svg", shortcut: "/enqodex-logo.svg", apple: "/enqodex-logo.svg" },
   robots: { index: true, follow: true },
 };
 
