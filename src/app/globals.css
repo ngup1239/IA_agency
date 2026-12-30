@@ -114,6 +114,7 @@ h3 { margin-bottom: 12px; font-size: 1.25rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
 .card { height: 100%; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); backdrop-filter: blur(12px); transition: border-color .22s ease, transform .22s ease, background .22s ease; }
+.card .card { height: auto; }
 a.card:hover, .card-hover:hover { transform: translateY(-4px); border-color: rgba(114, 167, 255, .4); background: color-mix(in srgb, var(--panel-solid) 88%, #425d94 12%); }
 .card-icon { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 19px; border: 1px solid rgba(114, 167, 255, .2); border-radius: 14px; color: var(--blue); background: rgba(114, 167, 255, .09); }
 .service-visual { position: relative; overflow: hidden; display: grid; min-height: 230px; place-items: center; padding: 26px; margin-top: 28px; border: 1px solid var(--line); border-radius: 21px; background: linear-gradient(145deg, rgba(32, 53, 92, .28), var(--panel)); }
