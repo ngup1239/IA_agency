@@ -471,3 +471,8 @@ a.card:hover, .card-hover:hover { transform: translateY(-4px); border-color: rgb
   .chat-inquiry { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
   .chat-widget-body { min-height: 0; }
 }
+
+/* EnqodeX brand lockup */
+.brand-logo { width: 210px; max-width: 210px; height: 56px; display: block; object-fit: contain; object-position: left center; }
+.brand-logo-footer { width: 230px; max-width: 100%; }
+@media (max-width: 440px) { .brand-logo { width: 176px; height: 48px; } .brand-logo-footer { width: 190px; } }
