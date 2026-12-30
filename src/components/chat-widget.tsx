@@ -7,7 +7,7 @@ import { ArrowUp, CalendarCheck, MessageCircle, MessageSquareText, RotateCcw, Se
 type Message = { role: "user" | "assistant"; content: string; sources?: { title: string; url: string }[] };
 
 const storageKey = "enqodex-chat-v1";
-const starters = ["What does Enqodex do?", "Which AI solutions suit a small business?", "What can I try in the demo center?", "How do I request a consultation?"];
+const starters = ["What does EnqodeX do?", "Which AI solutions suit a small business?", "What can I try in the demo center?", "How do I request a consultation?"];
 const pathPattern = /(\/(?:services|industries|insights)\/[a-z0-9-]+|\/(?:services|industries|consultation|contact|demos|faq|about|ai-solutions|business-automation|digital-solutions|technology|how-it-works|portfolio|insights|delhi-ncr))(?![a-z0-9/-])/g;
 
 function MessageText({ text }: { text: string }) {
@@ -191,13 +191,13 @@ export function ChatWidget({ whatsappHref }: { whatsappHref: string }) {
 
   return (
     <>
-      <button ref={buttonRef} type="button" className={`contact-float ${open ? "contact-float-open" : ""}`} aria-label={open ? "Close Enqodex AI assistant" : "Open Enqodex AI assistant"} aria-expanded={open} aria-controls="enqodex-chat" onClick={() => (open ? close() : setOpen(true))}>
+      <button ref={buttonRef} type="button" className={`contact-float ${open ? "contact-float-open" : ""}`} aria-label={open ? "Close EnqodeX AI assistant" : "Open EnqodeX AI assistant"} aria-expanded={open} aria-controls="enqodex-chat" onClick={() => (open ? close() : setOpen(true))}>
         {open ? <X size={23} /> : <MessageCircle size={23} />}
       </button>
       {open && (
-        <section id="enqodex-chat" className="chat-widget" role="dialog" aria-label="Enqodex AI assistant">
+        <section id="enqodex-chat" className="chat-widget" role="dialog" aria-label="EnqodeX AI assistant">
           <header className="chat-widget-head">
-            <div><strong>Enqodex AI assistant</strong><small>AI-generated answers from our website. May contain mistakes.</small></div>
+            <div><strong>EnqodeX AI assistant</strong><small>AI-generated answers from our website. May contain mistakes.</small></div>
             <button type="button" className="chat-icon-button" onClick={reset} aria-label="Start a new conversation" title="New conversation"><RotateCcw size={17} /></button>
             <button type="button" className="chat-icon-button" onClick={close} aria-label="Close chat"><X size={18} /></button>
           </header>
@@ -207,7 +207,7 @@ export function ChatWidget({ whatsappHref }: { whatsappHref: string }) {
               <div className="chat-widget-body" ref={listRef} role="log" aria-live="polite" aria-label="Conversation">
                 {messages.length === 0 && (
                   <div className="chat-welcome">
-                    <p>Hi! I can explain Enqodex’s services, suggest AI solutions, describe the demos, or help you reach the team.</p>
+                    <p>Hi! I can explain EnqodeX’s services, suggest AI solutions, describe the demos, or help you reach the team.</p>
                     <div className="chat-starters">{starters.map((starter) => <button type="button" key={starter} onClick={() => send(starter)}>{starter}</button>)}</div>
                   </div>
                 )}
@@ -232,15 +232,15 @@ export function ChatWidget({ whatsappHref }: { whatsappHref: string }) {
                 <a href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a>
               </div>
               <form className="chat-widget-entry" onSubmit={submit}>
-                <label className="visually-hidden" htmlFor="chat-input">Message to the Enqodex assistant</label>
-                <textarea id="chat-input" ref={inputRef} rows={1} value={draft} maxLength={1000} disabled={pending} placeholder="Ask about Enqodex…" onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} />
+                <label className="visually-hidden" htmlFor="chat-input">Message to the EnqodeX assistant</label>
+                <textarea id="chat-input" ref={inputRef} rows={1} value={draft} maxLength={1000} disabled={pending} placeholder="Ask about EnqodeX…" onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} />
                 <button type="submit" aria-label="Send message" disabled={pending || !draft.trim()}>{pending ? <Send size={17} /> : <ArrowUp size={18} />}</button>
               </form>
             </>
           ) : (
             <form className="chat-inquiry" onSubmit={submitInquiry}>
               <h2>Send an inquiry</h2>
-              <p>Tell us a little and the Enqodex team will follow up. Please don’t include sensitive or confidential details.</p>
+              <p>Tell us a little and the EnqodeX team will follow up. Please don’t include sensitive or confidential details.</p>
               <label>Your name *<input name="name" required maxLength={100} autoComplete="name" /></label>
               <label>Business name *<input name="business" required maxLength={120} autoComplete="organization" /></label>
               <label>Work email *<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
