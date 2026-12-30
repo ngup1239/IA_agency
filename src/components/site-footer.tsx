@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Cpu } from "lucide-react";
 
 const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "enqodex@gmail.com";
 
@@ -10,8 +9,7 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-intro">
             <Link className="brand" href="/">
-              <span className="brand-mark"><Cpu size={20} /></span>
-              <span>enqo<span>dex</span></span>
+              <img className="brand-logo brand-logo-footer" src="/enqodex-logo.svg" alt="EnqodeX" />
             </Link>
             <p>Thoughtful AI, automation, and digital technology for the way your business works.</p>
           </div>
@@ -24,7 +22,7 @@ export function SiteFooter() {
             <Link href="/demos">Interactive demos</Link>
           </div>
           <div className="footer-links">
-            <strong>Enqodex</strong>
+            <strong>EnqodeX</strong>
             <Link href="/about">About us</Link>
             <Link href="/industries">Industries</Link>
             <Link href="/delhi-ncr">Delhi NCR businesses</Link>
@@ -44,7 +42,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Enqodex. Thoughtfully built for what&apos;s next.</span>
+          <span>© {new Date().getFullYear()} EnqodeX. Thoughtfully built for what&apos;s next.</span>
           <span>AI supports people. People make the decisions.</span>
         </div>
       </div>
