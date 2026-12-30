@@ -119,7 +119,7 @@ export const industries: Industry[] = [
 ];
 
 export const faqs = [
-  { question: "What does Enqodex do?", answer: "Enqodex helps businesses explore and implement AI, automation, customer experience, and digital technology solutions. Work is scoped around your goals, systems, and requirements." },
+  { question: "What does EnqodeX do?", answer: "EnqodeX helps businesses explore and implement AI, automation, customer experience, and digital technology solutions. Work is scoped around your goals, systems, and requirements." },
   { question: "Do you only build websites?", answer: "No. Websites are one part of our work. We also support AI customer experiences, business automation, marketing workflows, software integration, and AI strategy." },
   { question: "Can you work with our existing software?", answer: "Often, yes. We start by understanding the tools, data, access controls, and constraints involved, then recommend an integration approach where it is practical." },
   { question: "Are your AI demos live products?", answer: "The demonstrations in our demo center send the text you enter to a live AI model and show the result it generates, using fictional sample businesses. They are text-based previews: they do not place calls, process audio, video, images, or scanned files, or connect to production software. If the AI service is unavailable, the demos say so instead of showing made-up results." },
