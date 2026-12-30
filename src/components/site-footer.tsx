@@ -27,6 +27,7 @@ export function SiteFooter() {
             <strong>Enqodex</strong>
             <Link href="/about">About us</Link>
             <Link href="/industries">Industries</Link>
+            <Link href="/delhi-ncr">Delhi NCR businesses</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/technology">Technology</Link>
             <Link href="/portfolio">Concept portfolio</Link>
