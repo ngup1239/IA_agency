@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96" role="img" aria-label="EnqodeX">
+  <defs>
+    <linearGradient id="ex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#84B9FF"/><stop offset="1" stop-color="#72E2E7"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 8)">
+    <rect x="0" y="0" width="80" height="80" rx="24" fill="#10182A" stroke="#72A7FF" stroke-opacity=".42"/>
+    <path d="M22 23h34v9H32v12h21v9H32v13h24v9H22z" fill="url(#ex)"/>
+    <path d="M54 18l8 8-18 18 18 18-8 8-18-18-18 18-8-8 18-18-18-18 8-8 18 18z" fill="#72E2E7" fill-opacity=".92"/>
+  </g>
+  <text x="108" y="61" fill="#F1F5FF" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="750" letter-spacing="-2">Enqode<tspan fill="#72E2E7">X</tspan></text>
+</svg>
