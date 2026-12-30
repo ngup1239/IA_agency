@@ -115,7 +115,7 @@ export default async function HomePage() {
       <CtaBand />
       <section className="container section-tight" style={{ paddingTop: 0 }}>
         <div className="card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
-          <div><span className="eyebrow">Interactive experiences</span><h3 style={{ margin: "12px 0 4px" }}>See what thoughtful AI could look like for your business.</h3><p className="muted" style={{ margin: 0 }}>Explore browser-based simulations with sample data—no live AI or integrations.</p></div>
+          <div><span className="eyebrow">Interactive experiences</span><h3 style={{ margin: "12px 0 4px" }}>See what thoughtful AI could look like for your business.</h3><p className="muted" style={{ margin: 0 }}>Try live AI demonstrations of chat, call routing, automation, documents, marketing, and more.</p></div>
           <div className="hero-actions">
             <Link className="button button-secondary" href="/demos">Explore the demo center <CirclePlay size={16} /></Link>
             <Link className="button button-secondary" href="/portfolio">View concept portfolio <ArrowRight size={16} /></Link>

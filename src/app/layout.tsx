@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { WhatsAppLink } from "@/components/whatsapp-link";
+import { ChatWidget } from "@/components/chat-widget";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
-        <WhatsAppLink />
+        <ChatWidget whatsappHref={`https://wa.me/${(process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+919899364743").replace(/\D/g, "")}`} />
       </body>
     </html>
   );

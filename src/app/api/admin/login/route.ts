@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { clientAddress, crossSiteRequest, rateLimit } from "@/lib/rate-limit";
 import {
   ADMIN_SESSION_COOKIE,
   createAdminSessionToken,
@@ -9,8 +10,6 @@ import {
 
 export const runtime = "nodejs";
 
-const attempts = new Map<string, { count: number; resetAt: number }>();
-
 export async function POST(request: Request) {
   const emailSetting = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const passwordHash = process.env.ADMIN_PASSWORD_HASH;
@@ -19,13 +18,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Admin sign-in is not configured. Follow the admin setup in README.md." }, { status: 503 });
   }
 
-  const address = request.headers.get("x-real-ip") ?? "local";
-  const now = Date.now();
-  const previous = attempts.get(address);
-  if (previous && previous.resetAt > now && previous.count >= 5) {
-    return NextResponse.json({ error: "Too many sign-in attempts. Wait a minute and try again." }, { status: 429 });
+  if (crossSiteRequest(request)) return NextResponse.json({ error: "Request not allowed." }, { status: 403 });
+  const perAddress = rateLimit("admin-login", clientAddress(request), 5, 60_000);
+  const overall = rateLimit("admin-login-all", "all", 60, 600_000);
+  if (!perAddress.allowed || !overall.allowed) {
+    return NextResponse.json({ error: "Too many sign-in attempts. Wait a minute and try again." }, { status: 429, headers: { "Retry-After": String(perAddress.retryAfterSeconds || overall.retryAfterSeconds) } });
   }
-  attempts.set(address, previous && previous.resetAt > now ? { count: previous.count + 1, resetAt: previous.resetAt } : { count: 1, resetAt: now + 60_000 });
 
   let input: unknown;
   try {

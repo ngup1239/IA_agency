@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { clientAddress, crossSiteRequest, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -53,6 +54,13 @@ function parseInquiry(value: unknown): Inquiry | null {
 }
 
 export async function POST(request: Request) {
+  if (crossSiteRequest(request)) return NextResponse.json({ error: "Request not allowed." }, { status: 403 });
+  const address = clientAddress(request);
+  const burst = rateLimit("inquiry-10min", address, 5, 600_000);
+  if (!burst.allowed) return tooManyRequests(burst.retryAfterSeconds, "You’ve sent several inquiries recently. Please wait a few minutes or email us directly.");
+  const daily = rateLimit("inquiry-day", address, 20, 86_400_000);
+  if (!daily.allowed) return tooManyRequests(daily.retryAfterSeconds, "Inquiry limit reached. Please email us directly.");
+
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > 12_000) return NextResponse.json({ error: "Your message is too large. Please shorten it and try again." }, { status: 413 });
 
