@@ -1,5 +1,5 @@
-import { randomBytes, scryptSync } from "node:crypto";
 import { stdin, stdout } from "node:process";
+import { createAdminPasswordHash } from "./admin-password.mjs";
 
 function readHidden(prompt) {
   return new Promise((resolve, reject) => {
@@ -50,6 +50,4 @@ if (password.length < 14) {
   process.exit(1);
 }
 
-const salt = randomBytes(16).toString("base64url");
-const hash = scryptSync(password, salt, 64).toString("base64url");
-console.log(`ADMIN_PASSWORD_HASH=scrypt:${salt}:${hash}`);
+console.log(`ADMIN_PASSWORD_HASH=${createAdminPasswordHash(password)}`);
