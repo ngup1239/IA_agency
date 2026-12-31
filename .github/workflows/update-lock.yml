@@ -3,6 +3,10 @@ name: Update package lock
 permissions:
   contents: write
 
+concurrency:
+  group: package-lock
+  cancel-in-progress: false
+
 on:
   push:
     branches:
@@ -25,8 +29,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- package-lock.json; then
-            git add package-lock.json
-            git diff --cached --quiet || git commit -m "Generate package-lock.json for Cloudflare build"
+          git add -f package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate package-lock.json for Cloudflare build"
             git push
           fi
