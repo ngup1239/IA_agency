@@ -1,7 +1,8 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-const globalForPrisma = globalThis as typeof globalThis & { enqodexPrisma?: PrismaClient };
+const connectionString = process.env.DATABASE_URL?.trim();
 
-export const prisma = globalForPrisma.enqodexPrisma ?? new PrismaClient();
-
-if (process.env.NODE_ENV !== "production") globalForPrisma.enqodexPrisma = prisma;
+export const prisma = connectionString
+  ? new PrismaClient({ adapter: new PrismaPg({ connectionString }) })
+  : new PrismaClient();
