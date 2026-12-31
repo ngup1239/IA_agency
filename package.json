@@ -15,14 +15,20 @@
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "test:e2e": "playwright test",
     "db:studio": "prisma studio",
-    "admin:hash-password": "node scripts/create-admin-hash.mjs"
+    "admin:hash-password": "node scripts/create-admin-hash.mjs",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && npx wrangler deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
     "lucide-react": "^0.468.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@opennextjs/cloudflare": "latest",
+    "@prisma/adapter-pg": "^6.19.0",
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -37,7 +43,9 @@
     "prisma": "^6.19.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.18",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "latest",
+    "@types/pg": "^8.15.5"
   },
   "overrides": {
     "@prisma/config": {
