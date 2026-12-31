@@ -1,13 +1,13 @@
 name: Update package lock
 
+permissions:
+  contents: write
+
 on:
   push:
     branches:
       - main
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   update-lock:
@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Generate package lock
         run: npm install --package-lock-only --ignore-scripts
       - name: Commit package lock
